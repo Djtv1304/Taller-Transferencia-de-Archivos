@@ -1,0 +1,10 @@
+[Unit]
+Description=Run Insurer Ingest every 5 minutes
+
+[Timer]
+OnCalendar=*:2/5
+Persistent=true
+
+[Install]
+WantedBy=timers.target
+

@@ -1,0 +1,4 @@
+numero_poliza,monto_reclamo,fecha_siniestro,descripcion
+POL-001,950.75,2025/01/01,Fecha con formato incorrecto
+POL-002,abc,2025-01-01,Monto inválido
+

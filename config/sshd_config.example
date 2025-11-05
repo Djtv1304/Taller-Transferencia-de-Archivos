@@ -1,0 +1,54 @@
+# OpenSSH SFTP-only, chrooted to /sftp
+
+Port 22
+Protocol 2
+
+# Seguridad de autenticación
+PubkeyAuthentication yes
+PasswordAuthentication no
+ChallengeResponseAuthentication no
+UsePAM yes
+PermitEmptyPasswords no
+X11Forwarding no
+AllowTcpForwarding no
+
+# Endurece algoritmos (ajustar según versión OpenSSH)
+#Ciphers chacha20-poly1305@openssh.com,aes256-gcm@openssh.com,aes256-ctr
+#MACs hmac-sha2-512-etm@openssh.com,hmac-sha2-256-etm@openssh.com
+#KexAlgorithms curve25519-sha256,curve25519-sha256@libssh.org
+
+# Claves por usuario en ruta dedicada
+AuthorizedKeysFile /etc/ssh/authorized_keys/%u
+
+# Logueo
+SyslogFacility AUTHPRIV
+LogLevel VERBOSE
+
+# Subsystem SFTP interno (sin binario externo), con logging
+Subsystem sftp internal-sftp -f AUTHPRIV -l VERBOSE
+
+# Sólo los grupos SFTP dedicados pueden usar este bastión
+AllowGroups sftp_insurer sftp_consultant
+
+# Políticas por grupo SFTP (sin shell), con directorio inicial distinto
+Match Group sftp_insurer
+    ChrootDirectory /sftp
+    ForceCommand internal-sftp -d /insurer
+    AllowTcpForwarding no
+    X11Forwarding no
+    PermitTTY no
+    PermitTunnel no
+    GatewayPorts no
+
+Match Group sftp_consultant
+    ChrootDirectory /sftp
+    ForceCommand internal-sftp -d /consultant
+    AllowTcpForwarding no
+    X11Forwarding no
+    PermitTTY no
+    PermitTunnel no
+    GatewayPorts no
+
+# Opcional: restrinja usuarios explícitos
+#Match User insurer
+#    Banner /etc/issue.net

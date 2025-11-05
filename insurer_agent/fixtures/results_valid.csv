@@ -1,0 +1,4 @@
+siniestro_id,numero_poliza,aprobado,motivo
+1234567890ab,POL-001,TRUE,
+abcdef012345,POL-003,FALSE,Monto excede umbral 10000
+

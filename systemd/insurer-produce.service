@@ -1,0 +1,13 @@
+[Unit]
+Description=Insurer Agent - Produce Claims
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+EnvironmentFile=/etc/insurer_agent.env
+ExecStart=/usr/bin/python3 -m insurer_agent.cli produce-claims --env /etc/insurer_agent.env
+Nice=10
+
+[Install]
+WantedBy=multi-user.target

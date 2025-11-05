@@ -1,0 +1,7 @@
+FROM python:3.12-slim
+WORKDIR /app
+COPY consultant_agent ./consultant_agent
+COPY pyproject.toml ./
+RUN pip install -U pip && pip install -e ./consultant_agent black ruff pytest
+CMD ["python", "-m", "consultant_agent.cli", "process", "--env", "consultant_agent/.env.example"]
+
